@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "vn.rongtutien.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["SitMixin", "PoseMixin", "CameraMixin"],
+  "injectors": { "defaultRequire": 0 }
+}

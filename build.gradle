@@ -1,0 +1,23 @@
+plugins { id 'net.fabricmc.fabric-loom' version '1.19.4' }
+
+def mc = findProperty('mc') ?: '26.3'
+def fapi = findProperty('fapi') ?: '0.170.0+26.3'
+version = "7.0.0+${mc}"
+group = 'vn.rongtutien'
+
+dependencies {
+    minecraft "com.mojang:minecraft:${mc}"
+    implementation 'net.fabricmc:fabric-loader:0.20.1'
+    implementation "net.fabricmc.fabric-api:fabric-api:${fapi}"
+}
+
+processResources {
+    inputs.property 'mc', mc
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand 'mc': mc, 'version': project.version }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 25
+    options.encoding = 'UTF-8'
+}

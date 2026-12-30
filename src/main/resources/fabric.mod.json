@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "rongtutien",
+  "version": "${version}",
+  "name": "Rong Tu Tien",
+  "description": "Rong tu tien: cuoi, lai, chieu thuc.",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "vn.rongtutien.RongClient"
+    ]
+  },
+  "mixins": [
+    "rongtutien.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "minecraft": "${mc}",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
